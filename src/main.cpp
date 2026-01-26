@@ -62,6 +62,21 @@ void setup()
  */
 void loop()
 {
+
+    // --- DEBUG DE HARDWARE ---
+    // Isso vai imprimir qualquer byte que chegar, ignorando o protocolo.
+    if (Serial2.available())
+    {
+        Serial.print("R200 diz: ");
+        while (Serial2.available())
+        {
+            Serial.print(Serial2.read(), HEX);
+            Serial.print(" ");
+        }
+        Serial.println();
+    }
+    // -------------------------
+
     // --- 1. Agendamento de Leitura ---
     // Utiliza millis() para não bloquear o processador com delay()
     if (millis() - lastPollTime > 100)
